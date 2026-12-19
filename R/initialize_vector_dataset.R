@@ -244,7 +244,7 @@ initialize_vector_dataset <- function(
 		presence_values <- rep(NA_character_, nrow(gbif_data))
 		if (!is.na(mapped$presence_col)) {
 			raw_presence <- tolower(trimws(as.character(gbif_data[[mapped$presence_col]])))
-			presence_values[raw_presence %in% c("present", "true", "1")] <- "TRUE"
+			presence_values[raw_presence %in% c("present", "detected", "true", "1")] <- "TRUE"
 			presence_values[raw_presence %in% c("absent", "false", "0")] <- "FALSE"
 		}
 

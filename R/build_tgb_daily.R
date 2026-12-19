@@ -12,7 +12,7 @@
 #' @param weight_col Name of the target-group weight column.
 #' @param time_bin Either `"day"` or `"year"`.
 #' @param presence_only Logical. If `TRUE`, retain only records whose
-#'   `occurrenceStatus` is `PRESENT` (case-insensitive).
+#'   `occurrenceStatus` is `PRESENT` or `DETECTED` (case-insensitive).
 #' @param write_output Whether to write the output RDS file.
 #' @param overwrite Whether to replace an existing output file.
 #'
@@ -139,14 +139,14 @@ build_tgb_daily <- function(
     )
 
     gbif_data <- gbif_data[
-      !is.na(occurrence_status) & occurrence_status == "PRESENT",
+      occurrence_status %in% c("PRESENT", "DETECTED"),
       ,
       drop = FALSE
     ]
 
     if (!nrow(gbif_data)) {
       stop(
-        "No PRESENT GBIF records remained after filtering.",
+        "No GBIF records with occurrenceStatus PRESENT or DETECTED remained after filtering.",
         call. = FALSE
       )
     }

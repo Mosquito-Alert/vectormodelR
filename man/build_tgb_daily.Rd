@@ -33,7 +33,7 @@ build_tgb_daily(
 \item{time_bin}{Either \code{"day"} or \code{"year"}.}
 
 \item{presence_only}{Logical. If \code{TRUE}, retain only records whose
-\code{occurrenceStatus} is \code{PRESENT} (case-insensitive).}
+\code{occurrenceStatus} is \code{PRESENT} or \code{DETECTED} (case-insensitive).}
 
 \item{write_output}{Whether to write the output RDS file.}
 
