@@ -231,7 +231,7 @@ This work has been supported by the Plan Estatal de Investigación
 Científica, Técnica y de Innovación 2021-2023 funded by MCIN/AEI/EU -
 CNS2022-135646 and by the European Union’s NextGenerationEU/PRTR
 program, and by the European Union’s Horizon Europe programme (HORIZON
-Research and Innovation Actions) under Grant Agreement 101086640.
+Research and Innovation Actions) under Grant Agreement 101086640 ([E4Warning](https://www.e4warning.eu)).
 
 <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px;">
 
