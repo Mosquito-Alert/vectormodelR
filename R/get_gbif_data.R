@@ -1,6 +1,6 @@
 #' Download GBIF occurrence data for a taxon and country
 #'
-#' Submits an authenticated GBIF download request for a given species and
+#' Submits an authenticated GBIF download request for one or more taxa and a
 #' country, waits for completion, retrieves the zipped archive, removes the
 #' downloaded file after import, clips occurrences to the supplied perimeter,
 #' and returns the parsed occurrence records.
@@ -21,9 +21,10 @@
 #' @param desired_cols Optional character vector (or list) of column names to
 #'   retain after perimeter filtering. Matching is case-insensitive and accepts
 #'   common typos for `occurrenceStatus`/`occurrenceID`. When `NULL` (default),
-#'   all columns are preserved.
+#'   all columns are preserved. Background downloads also retain available
+#'   taxon, status, coordinate and date columns needed by [build_tgb_daily()].
 #' @param out_dir Directory where both the raw GBIF download and the
-#'   perimeter-clipped table should be saved. Defaults to `"data/vector"`. The
+#'   perimeter-clipped table should be saved. Defaults to `"data/proc"`. The
 #'   unfiltered results are written as `vector_<iso3>_gbif.Rds`; the
 #'   perimeter-clipped output becomes
 #'   `vector_<iso3>_<admin_level>_<admin_name>_gbif.Rds` (with the
@@ -41,12 +42,25 @@
 #' @param save_outputs Logical; when `TRUE` (default) the raw and clipped
 #'   datasets are written to disk. Use `FALSE` to return the data in memory only.
 #' @param verbose Logical; if `TRUE` (default) progress messages are printed.
+#' @param purpose Use `"presence"` for focal records (default) or `"background"`
+#'   for a separate target-group download. Background files use the suffix
+#'   `_gbif_tgb.Rds` for both country and administrative-area outputs.
+#'   Choose the target group with `taxon_key` and exclude focal species when
+#'   calling [build_tgb_daily()].
 #'
 #' @return Tibble of occurrence records. Metadata attributes include the GBIF
 #'   download key (`gbif_key`), the perimeter-clipped table path
 #'   (`gbif_table_path`), the raw unfiltered table path (`gbif_raw_table_path`),
 #'   the location slug (`location_slug`), and the perimeter source path
-#'   (`perimeter_source`).
+#'   (`perimeter_source`) and download purpose (`purpose`).
+#' @examples
+#' \dontrun{
+#' # Keep the focal species and family downloads separate.
+#' get_gbif_data(1651891, "BRA", 2, "Porto Velho")
+#' get_gbif_data(3346, "BRA", 2, "Porto Velho", purpose = "background",
+#'               year_min = 2011, year_max = 2017)
+#' build_tgb_daily("BRA", 2, "Porto Velho", exclude_taxon_keys = 1651891)
+#' }
 #' @export
 get_gbif_data <- function(
   taxon_key,
@@ -63,8 +77,12 @@ get_gbif_data <- function(
   gbif_email = Sys.getenv("GBIF_EMAIL", unset = NA_character_),
   clip_to_perimeter = TRUE,
   save_outputs = TRUE,
-  verbose = TRUE
+  verbose = TRUE,
+  purpose = c("presence", "background")
 ) {
+  purpose <- match.arg(purpose)
+  suffix <- if (purpose == "background") "gbif_tgb" else "gbif"
+
   if (!requireNamespace("rgbif", quietly = TRUE)) {
     stop("Package 'rgbif' is required. Install it with install.packages('rgbif').")
   }
@@ -213,7 +231,7 @@ get_gbif_data <- function(
 
   if (isTRUE(save_outputs)) {
     raw_iso_token <- tolower(iso3_code)
-    raw_filename <- sprintf("vector_%s_gbif.Rds", raw_iso_token)
+    raw_filename <- sprintf("vector_%s_%s.Rds", raw_iso_token, suffix)
     raw_path <- file.path(out_dir, raw_filename)
     if (isTRUE(verbose)) {
       message("Saving unfiltered occurrences to ", raw_path)
@@ -256,6 +274,11 @@ get_gbif_data <- function(
   if (!is.null(desired_cols)) {
     retained <- as.character(unlist(desired_cols, use.names = FALSE))
     retained <- unique(retained[!is.na(retained) & nzchar(retained)])
+    if (purpose == "background" && length(retained)) {
+      needed <- c("speciesKey", "taxonKey", "species", "occurrenceStatus",
+                  "decimalLongitude", "decimalLatitude", "eventDate", "year", "month", "day")
+      retained <- c(retained, needed[!tolower(needed) %in% tolower(retained)])
+    }
     if (length(retained) && ncol(occ_data)) {
       alt_map <- list(
         occurrenceStatus = c("occurenceStatus"),
@@ -283,7 +306,7 @@ get_gbif_data <- function(
 
   if (isTRUE(save_outputs)) {
     iso_token <- ids$slug
-    table_filename <- sprintf("vector_%s_gbif.Rds", iso_token)
+    table_filename <- sprintf("vector_%s_%s.Rds", iso_token, suffix)
     table_path <- file.path(out_dir, table_filename)
     if (isTRUE(verbose)) {
       message("Saving parsed occurrences to ", table_path)
@@ -306,5 +329,6 @@ get_gbif_data <- function(
   attr(occ_data, "gbif_raw_table_path") <- raw_path
   attr(occ_data, "location_slug") <- ids$slug
   attr(occ_data, "perimeter_source") <- perimeter_path
+  attr(occ_data, "purpose") <- purpose
   occ_data
 }

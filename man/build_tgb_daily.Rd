@@ -14,7 +14,8 @@ build_tgb_daily(
   time_bin = c("day", "year"),
   presence_only = TRUE,
   write_output = TRUE,
-  overwrite = FALSE
+  overwrite = FALSE,
+  exclude_taxon_keys = NULL
 )
 }
 \arguments{
@@ -24,13 +25,17 @@ build_tgb_daily(
 
 \item{admin_name}{Administrative unit name.}
 
-\item{vector_dir}{Directory containing \verb{vector_<slug>_gbif.Rds}.}
+\item{vector_dir}{Directory containing \verb{vector_<slug>_gbif_tgb.Rds} from
+\code{\link[=get_gbif_data]{get_gbif_data()}} with \code{purpose = "background"}. If that file is missing
+and no exclusions are requested, legacy \verb{vector_<slug>_gbif.Rds} files
+are still supported.}
 
 \item{data_dir}{Directory where the output should be written.}
 
 \item{weight_col}{Name of the target-group weight column.}
 
-\item{time_bin}{Either \code{"day"} or \code{"year"}.}
+\item{time_bin}{Daily weights require a complete date. With \code{"year"},
+year-only records are allowed and dates are set to January 1.}
 
 \item{presence_only}{Logical. If \code{TRUE}, retain only records whose
 \code{occurrenceStatus} is \code{PRESENT} or \code{DETECTED} (case-insensitive).}
@@ -38,6 +43,12 @@ build_tgb_daily(
 \item{write_output}{Whether to write the output RDS file.}
 
 \item{overwrite}{Whether to replace an existing output file.}
+
+\item{exclude_taxon_keys}{Optional vector of numeric GBIF keys to remove
+before counting, e.g. \code{1651891} for \emph{Aedes aegypti}. Matches \code{speciesKey}
+(including subspecies) and \code{taxonKey} exactly. Records without an identified
+species are dropped when \code{speciesKey} is available. Exclusions require
+the dedicated background file.}
 }
 \value{
 An \code{sf} point object containing \code{lon}, \code{lat}, \code{date}, \code{year}, and
