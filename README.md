@@ -1,17 +1,17 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# mosquitoR <a href="https://labs.mosquitoalert.com/mosquitoR/"><img src="man/figures/logo.png" align="right" height="139" alt="mosquitoR website" /></a>
+# vectormodelR <a href="https://labs.mosquitoalert.com/vectormodelR/"><img src="man/figures/logo.png" align="right" height="139" alt="vectormodelR website" /></a>
 
 <!-- badges: start -->
 
-[![Documentation](https://img.shields.io/static/v1?label=Documentation&message=html&color=informational)](https://labs.mosquitoalert.com/mosquitoR/)
-[![R-CMD-check](https://github.com/Mosquito-Alert/mosquitoR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Mosquito-Alert/mosquitoR/actions/workflows/R-CMD-check.yaml)
+[![Documentation](https://img.shields.io/static/v1?label=Documentation&message=html&color=informational)](https://labs.mosquitoalert.com/vectormodelR/)
+[![R-CMD-check](https://github.com/Mosquito-Alert/vectormodelR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Mosquito-Alert/vectormodelR/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-The goal of VectorModelR is to provide a set of tools for accessing global datasets, and combining them with Mosquito Alert citizen science data to generate Vector Models (<https://www.mosquitoalert.com/>), including Mosquito Alert citizen science data, smart trap data from the Irideon Senscape API, and traditional mosquito trap data.
+The goal of vectormodelR is to provide a set of tools for accessing global datasets, and combining them with Mosquito Alert citizen science data to generate Vector Models (<https://www.mosquitoalert.com/>), including Mosquito Alert citizen science data, smart trap data from the Irideon Senscape API, and traditional mosquito trap data.
 
 IMPORTANT: This package is at an early stage of development, and we may
 introduce “breaking” changes. In addition, please note that while the
@@ -20,7 +20,7 @@ is not developed by Irideon and is not an official Irideon package.
 
 ## Installation
 
-You can install the development version of VectorModelR from [GitHub](https://github.com/) as follows:
+You can install the development version of vectormodelR from [GitHub](https://github.com/) as follows:
 
 ``` r
 # install.packages("devtools")
@@ -216,7 +216,7 @@ plot(ce_pop, plot = FALSE)[[1]] +
 ## Documentation
 
 Online documentation can be found at
-<https://labs.mosquitoalert.com/mosquitoR/>.
+<https://labs.mosquitoalert.com/vectormodelR/>.
 
 ## Contributing
 
@@ -231,7 +231,7 @@ This work has been supported by the Plan Estatal de Investigación
 Científica, Técnica y de Innovación 2021-2023 funded by MCIN/AEI/EU -
 CNS2022-135646 and by the European Union’s NextGenerationEU/PRTR
 program, and by the European Union’s Horizon Europe programme (HORIZON
-Research and Innovation Actions) under Grant Agreement 101086640.
+Research and Innovation Actions) under Grant Agreement 101086640 ([E4Warning](https://www.e4warning.eu)).
 
 <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px;">
 

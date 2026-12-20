@@ -13,11 +13,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-# mosquitoR <a href="https://labs.mosquitoalert.com/mosquitoR/"><img src="man/figures/logo.png" align="right" height="139" alt="mosquitoR website" /></a>
+# vectormodelR <a href="https://labs.mosquitoalert.com/vectormodelR/"><img src="man/figures/logo.png" align="right" height="139" alt="vectormodelR website" /></a>
 
 <!-- badges: start -->
-[![Documentation](https://img.shields.io/static/v1?label=Documentation&message=html&color=informational)](https://labs.mosquitoalert.com/mosquitoR/)
-[![R-CMD-check](https://github.com/Mosquito-Alert/mosquitoR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Mosquito-Alert/mosquitoR/actions/workflows/R-CMD-check.yaml)
+[![Documentation](https://img.shields.io/static/v1?label=Documentation&message=html&color=informational)](https://labs.mosquitoalert.com/vectormodelR/)
+[![R-CMD-check](https://github.com/Mosquito-Alert/vectormodelR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Mosquito-Alert/vectormodelR/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
@@ -222,7 +222,7 @@ plot(ce_pop, plot = FALSE)[[1]] +
 
 ## Documentation
 
-Online documentation can be found at https://labs.mosquitoalert.com/mosquitoR/.
+Online documentation can be found at https://labs.mosquitoalert.com/vectormodelR/.
 
 ## Contributing
 
@@ -230,7 +230,7 @@ If you want to contribute new functions, fix bugs, add documentation or tests, e
 
 ## Funding
 
-This work has been supported by the Plan Estatal de Investigación Científica, Técnica y de Innovación 2021-2023 funded by MCIN/AEI/EU - CNS2022-135646 and by the European Union's NextGenerationEU/PRTR program, and by the European Union’s Horizon Europe programme (HORIZON Research and Innovation Actions) under Grant Agreement 101086640.
+This work has been supported by the Plan Estatal de Investigación Científica, Técnica y de Innovación 2021-2023 funded by MCIN/AEI/EU - CNS2022-135646 and by the European Union's NextGenerationEU/PRTR program, and by the European Union’s Horizon Europe programme (HORIZON Research and Innovation Actions) under Grant Agreement 101086640 ([E4Warning](https://www.e4warning.eu)).
 
 <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px;">
   <img src="man/figures/funding/eu_funded_en.jpg" alt="Funded by the European Union" height="60" />
