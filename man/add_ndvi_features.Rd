@@ -48,7 +48,12 @@ ndvi_ddf_proximity – optional exponential decay score exp(-α · distance^β);
 }
 \description{
 Loads the land-cover enriched model-preparation dataset produced by
-\code{\link[=add_landcover_features]{add_landcover_features()}}, identifies raster cells whose NDVI exceeds a
-supplied threshold, and measures each report's distance to the nearest
-qualifying cell. Results are saved as \verb{model_prep_*_wx_lc_ndvi.Rds}.
+\code{\link[=add_landcover_features]{add_landcover_features()}}, measures each report's distance to the
+nearest cell centre with NDVI at or above the threshold, and saves the
+results as \verb{model_prep_*_wx_lc_ndvi.Rds}.
+}
+\details{
+The search reads tiles at the original resolution and reuses results for
+repeated coordinates. It skips a tile only when it cannot improve the
+nearest match. Equidistant cells are resolved in raster cell order.
 }
